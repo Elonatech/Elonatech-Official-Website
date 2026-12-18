@@ -19,9 +19,12 @@ const QUALIFICATIONS = ["SSCE", "OND", "HND", "B.Sc", "M.Sc", "Other"];
 const GRADUATE_STATUSES = [
   "Fresh Graduate", "Awaiting NYSC", "Serving NYSC member", "Seeking NYSC/PPA", "Exempted",
 ];
+const PROGRAM_PATHS = ["Core", "Ignite"];
+const ACADEMIC_STATUSES = ["Awaiting SIWES Placement", "Currently on SIWES", "Awaiting Industrial Training", "Final Year Student", "Other"];
+const PROGRAM_TRACKS = ["Ignite Foundation — 3 Months (₦120,000)", "Ignite Professional — 4 Months (₦160,000)", "Ignite Executive — 6 Months (₦240,000)", "Not Sure Yet"];
 const initial = {
   fullName: "", email: "", phone: "", location: "", qualification: "",
-  graduateStatus: "", specialization: "", statement: "",
+  programPath: "", programTrack: "", academicStatus: "", graduateStatus: "", specialization: "", statement: "",
 };
 
 const EtmpdpJobModal = ({ job, onClose }) => {
@@ -35,7 +38,12 @@ const EtmpdpJobModal = ({ job, onClose }) => {
     return () => { document.body.style.overflow = previous; };
   }, []);
 
-  const update = (event) => setValues({ ...values, [event.target.name]: event.target.value });
+  const update = (event) => {
+    const { name, value } = event.target;
+    setValues((previous) => name === "programPath"
+      ? { ...previous, programPath: value, qualification: "", graduateStatus: "", programTrack: "", academicStatus: "" }
+      : { ...previous, [name]: value });
+  };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -52,7 +60,9 @@ const EtmpdpJobModal = ({ job, onClose }) => {
       return;
     }
     const data = new FormData();
-    Object.entries(values).forEach(([key, value]) => data.append(key, value.trim()));
+    const { qualification, graduateStatus, programTrack, academicStatus, ...common } = values;
+    const selected = values.programPath === "Core" ? { qualification, graduateStatus } : { programTrack, academicStatus };
+    Object.entries({ ...common, ...selected }).forEach(([key, value]) => data.append(key, value.trim()));
     data.append("jobId", job._id);
     data.append("file", file);
     setSubmitting(true);
@@ -110,10 +120,17 @@ const EtmpdpJobModal = ({ job, onClose }) => {
             </div>
             {textField("location", "Location")}
             <div className="applymodal-row">
-              {selectField("qualification", "Highest Qualification", QUALIFICATIONS)}
+              {selectField("programPath", "Program Path", PROGRAM_PATHS)}
               {selectField("specialization", "Specialization", SPECIALIZATIONS)}
             </div>
-            {selectField("graduateStatus", "Graduate Status", GRADUATE_STATUSES)}
+            {values.programPath === "Core" && <div className="applymodal-row">
+              {selectField("qualification", "Highest Qualification", QUALIFICATIONS)}
+              {selectField("graduateStatus", "Graduate Status", GRADUATE_STATUSES)}
+            </div>}
+            {values.programPath === "Ignite" && <div className="applymodal-row">
+              {selectField("programTrack", "Program Track", PROGRAM_TRACKS)}
+              {selectField("academicStatus", "Current Academic Status", ACADEMIC_STATUSES)}
+            </div>}
             <div className="applymodal-field">
               <label className="applymodal-label" htmlFor="etmpdp-job-file">Upload CV (PDF, max 15 MB)</label>
               <input id="etmpdp-job-file" type="file" accept="application/pdf" className="applymodal-input"

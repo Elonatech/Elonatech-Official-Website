@@ -365,11 +365,15 @@ const JobApplications = () => {
               {viewing.applicationFormType === "Etmpdp" && (
                 <>
                   <div className="mb-3"><label className="sad-label">Application Type</label><div className="sad-readonly">ETMPDP</div></div>
-                  <div className="sad-form-row">
-                    <div className="mb-3"><label className="sad-label">Qualification</label><div className="sad-readonly">{viewing.qualification || "—"}</div></div>
-                    <div className="mb-3"><label className="sad-label">Specialization</label><div className="sad-readonly">{viewing.specialization || "—"}</div></div>
-                  </div>
-                  <div className="mb-3"><label className="sad-label">Graduate Status</label><div className="sad-readonly">{viewing.graduateStatus || "—"}</div></div>
+                  <div className="mb-3"><label className="sad-label">Program Path</label><div className="sad-readonly">{viewing.programPath || "—"}</div></div>
+                  <div className="mb-3"><label className="sad-label">Specialization</label><div className="sad-readonly">{viewing.specialization || "—"}</div></div>
+                  {viewing.programPath === "Ignite" ? <>
+                    <div className="mb-3"><label className="sad-label">Program Track</label><div className="sad-readonly">{viewing.programTrack || "—"}</div></div>
+                    <div className="mb-3"><label className="sad-label">Academic Status</label><div className="sad-readonly">{viewing.academicStatus || "—"}</div></div>
+                  </> : <>
+                    <div className="mb-3"><label className="sad-label">Highest Qualification</label><div className="sad-readonly">{viewing.qualification || "—"}</div></div>
+                    <div className="mb-3"><label className="sad-label">Graduate Status</label><div className="sad-readonly">{viewing.graduateStatus || "—"}</div></div>
+                  </>}
                   <div className="mb-3"><label className="sad-label">Statement of Purpose</label><div className="sad-readonly">{viewing.statement || "—"}</div></div>
                 </>
               )}
