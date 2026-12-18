@@ -30,6 +30,7 @@ const initial = {
 const EtmpdpJobModal = ({ job, onClose }) => {
   const [values, setValues] = useState(initial);
   const [file, setFile] = useState(null);
+  const [siwesLetter, setSiwesLetter] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -40,6 +41,7 @@ const EtmpdpJobModal = ({ job, onClose }) => {
 
   const update = (event) => {
     const { name, value } = event.target;
+    if (name === "programPath") setSiwesLetter(null);
     setValues((previous) => name === "programPath"
       ? { ...previous, programPath: value, qualification: "", graduateStatus: "", programTrack: "", academicStatus: "" }
       : { ...previous, [name]: value });
@@ -55,6 +57,11 @@ const EtmpdpJobModal = ({ job, onClose }) => {
       toast.error("Please upload a PDF CV of up to 15 MB.");
       return;
     }
+    if (values.programPath === "Ignite" && siwesLetter &&
+        (!["application/pdf", "image/jpeg"].includes(siwesLetter.type) || siwesLetter.size > 15 * 1024 * 1024)) {
+      toast.error("Siwes letter must be a PDF or JPEG up to 15 MB.");
+      return;
+    }
     if (values.statement.trim().length < 50) {
       toast.error("Please write at least 50 characters for your statement.");
       return;
@@ -65,6 +72,7 @@ const EtmpdpJobModal = ({ job, onClose }) => {
     Object.entries({ ...common, ...selected }).forEach(([key, value]) => data.append(key, value.trim()));
     data.append("jobId", job._id);
     data.append("file", file);
+    if (values.programPath === "Ignite" && siwesLetter) data.append("siwesLetter", siwesLetter);
     setSubmitting(true);
     try {
       const res = await axios.post(BASEURL + "/api/v1/email/etmpdp-job", data, { timeout: 25000 });
@@ -131,10 +139,18 @@ const EtmpdpJobModal = ({ job, onClose }) => {
               {selectField("programTrack", "Program Track", PROGRAM_TRACKS)}
               {selectField("academicStatus", "Current Academic Status", ACADEMIC_STATUSES)}
             </div>}
+            <div className="applymodal-row">
             <div className="applymodal-field">
               <label className="applymodal-label" htmlFor="etmpdp-job-file">Upload CV (PDF, max 15 MB)</label>
               <input id="etmpdp-job-file" type="file" accept="application/pdf" className="applymodal-input"
                 onChange={(event) => setFile(event.target.files?.[0] || null)} required />
+            </div>
+            {values.programPath === "Ignite" && <div className="applymodal-field">
+              <label className="applymodal-label" htmlFor="etmpdp-job-siwes">Upload Siwes letter (Optional)</label>
+              <input id="etmpdp-job-siwes" type="file" accept=".pdf,.jpeg,.jpg" className="applymodal-input applymodal-file"
+                onChange={(event) => setSiwesLetter(event.target.files?.[0] || null)} />
+              <span className="applymodal-file-hint">{siwesLetter ? "Selected: " + siwesLetter.name : "PDF/jpeg — max 15 MB"}</span>
+            </div>}
             </div>
             <div className="applymodal-field">
               <label className="applymodal-label" htmlFor="etmpdp-job-statement">Statement of Purpose</label>

@@ -311,7 +311,7 @@ const EtmpdpList = () => {
                   <div className="sad-readonly">{viewing.statement}</div>
                 </div>
               )}
-              <div className="sad-form-row">
+              <div className="sad-application-files">
                 <div className="mb-3">
                   <label className="sad-label">CV</label>
                   <div>

@@ -421,6 +421,7 @@ const JobApplications = () => {
                 </div>
               )}
 
+              <div className="sad-application-files">
               <div className="mb-3">
                 <label className="sad-label">CV</label>
                 <div>
@@ -438,6 +439,11 @@ const JobApplications = () => {
                     <span className="sad-readonly">Not available</span>
                   )}
                 </div>
+              </div>
+              {viewing.programPath === "Ignite" && viewing.siwesLetter_url && <div className="mb-3">
+                <label className="sad-label">Siwes Letter</label>
+                <div><a href={viewing.siwesLetter_url} target="_blank" rel="noreferrer" className="sad-btn-create sad-siwes-download"><i className="bi bi-download me-2"></i> Download Letter</a></div>
+              </div>}
               </div>
             </div>
           </div>

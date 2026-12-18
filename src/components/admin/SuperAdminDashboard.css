@@ -1218,3 +1218,20 @@ body:has(.sad-overlay) {
     display: none;
   }
 }
+
+.sad-application-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+  align-items: start;
+}
+@media (max-width: 400px) {
+  .sad-application-files { grid-template-columns: 1fr; }
+}
+
+.sad-btn-create.sad-siwes-download {
+  background: #374151;
+  padding: 10px 20px;
+  width: fit-content;
+}
+.sad-btn-create.sad-siwes-download:hover { background: #293241; }
