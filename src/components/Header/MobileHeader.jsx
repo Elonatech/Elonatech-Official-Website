@@ -219,7 +219,7 @@ const MobileHeader = () => {
       <div className="container-fluid">
         <Link to={"/"} className="navbar-brand border-0">
           <img
-            src={logo}
+            src={Christmaslogo}
             id="mobile-elonatech-logo-home"
             className="lazyload border-0"
             alt="Elonatech Logo"

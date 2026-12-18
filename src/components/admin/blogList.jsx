@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { Helmet } from "react-helmet-async";
 import { BASEURL } from "../../BaseURL/BaseURL";
 import AdminSidebar from "./AdminSidebar";
+import ConfirmModal from "./ConfirmModal";
 import { useAutoRefresh } from "./useAutoRefresh";
 import "./SuperAdminDashboard.css";
 
@@ -26,6 +27,8 @@ const BlogList = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
+  const [trashing, setTrashing] = useState(null);
+  const [moving, setMoving] = useState(false);
 
   // `silent` = background refresh: no loading state, no error toast. A
   // scheduled post flips to Published on its own once its time passes.
@@ -52,6 +55,19 @@ const BlogList = () => {
   }, []);
 
   useAutoRefresh(() => fetchPosts(true));
+
+  const moveToTrash = async (post) => {
+    setMoving(true);
+    try {
+      await axios.delete(BASEURL + "/api/v1/blog/" + post._id, {
+        headers: { "x-access-token": JSON.parse(localStorage.getItem("token")) },
+      });
+      toast.success("Blog moved to Trash.");
+      fetchPosts();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not move blog to Trash.");
+    } finally { setMoving(false); setTrashing(null); }
+  };
 
   const statusBadge = (post) => {
     if (post.status === "draft") {
@@ -149,6 +165,7 @@ const BlogList = () => {
                             >
                               Edit
                             </Link>
+                            <button type="button" className="job-action-delete" onClick={() => setTrashing(post)}>Trash</button>
                           </span>
                         </td>
                       </tr>
@@ -193,6 +210,10 @@ const BlogList = () => {
           </div>
         </main>
       </div>
+      {trashing && <ConfirmModal title="Move Blog to Trash" confirmLabel="Move to Trash" danger busy={moving}
+        onCancel={() => setTrashing(null)} onConfirm={() => moveToTrash(trashing)}>
+        Move {trashing.title} to Trash? You can restore it within 7 days.
+      </ConfirmModal>}
     </>
   );
 };

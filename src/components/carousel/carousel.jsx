@@ -97,8 +97,8 @@ const Carousel = () => {
                 position: "relative",
               }}
             >
-              {/* <Snowflakes count={15} heroOnly={true}/> */}
-              {/* <div className="carouselCardPadding">
+              <Snowflakes count={15} heroOnly={true}/> 
+              <div className="carouselCardPadding">
                 <div className="text-start carouselText">
                   <h1 className="mb-3 title">We are IT Consultants</h1>
                   <h5 className="mb-4 para">
@@ -116,9 +116,9 @@ const Carousel = () => {
                     Know More
                   </Link>
                 </div>
-              </div> */}
-            {/* </div> */}
-          {/* </SwiperSlide> */}
+              </div>
+            </div> 
+          </SwiperSlide>  */}
 
           <SwiperSlide className="swiper-slide swiper-no-swiping bg-secondary">
             <div
@@ -130,7 +130,7 @@ const Carousel = () => {
                 position: "relative",
               }}
             >
-              {/* <Snowflakes count={15} heroOnly={true}/> */}
+              <Snowflakes count={15} heroOnly={true}/> 
               <div className="carouselCardPadding">
                 <div className="text-start carouselText">
                   <h1 className="mb-3 title">We are IT Consultants</h1>
@@ -163,7 +163,7 @@ const Carousel = () => {
                 position: "relative",
               }}
             >
-              {/* <Snowflakes count={15} heroOnly={true}/> */}
+              <Snowflakes count={15} heroOnly={true}/> 
               <div className="carouselCardPadding">
                 <div className="text-start carouselText">
                   <h1 className="mb-3 title">We are Digital Marketers</h1>
@@ -191,7 +191,7 @@ const Carousel = () => {
                 position: "relative",
               }}
             >
-              {/* <Snowflakes count={15} heroOnly={true}/> */}
+              <Snowflakes count={15} heroOnly={true}/> 
               <div className="carouselCardPadding">
                 <div className="text-start carouselText">
                   <h1 className="mb-3 title">We are Web Developers</h1>
@@ -219,7 +219,7 @@ const Carousel = () => {
                 position: "relative",
               }}
             >
-              {/* <Snowflakes count={15} heroOnly={true}/> */}
+              <Snowflakes count={15} heroOnly={true}/> 
               <div className="carouselCardPadding">
                 <div className="text-start carouselText">
                   <h1 className="mb-3 title">We are Tech Support Engineers</h1>

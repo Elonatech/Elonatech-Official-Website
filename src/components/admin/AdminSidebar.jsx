@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Trash2 } from "lucide-react";
 import { useAuth } from "./AuthContext";
 import NotificationBell from "./NotificationBell";
 
@@ -25,6 +25,7 @@ const NAV_ITEMS = [
   { key: "audit", label: "Audit Log", to: "/dashboard/audit", icon: "bi-journal-text", superAdminOnly: true },
   { key: "job-applications", label: "Job Applications", to: "/dashboard/job-applications", icon: "bi-inbox-fill" },
   { key: "career-jobs", label: "Career Jobs", to: "/dashboard/career-jobs", icon: "bi-briefcase-fill" },
+  { key: "trash", label: "Trash", to: "/dashboard/trash", Icon: Trash2 },
   { key: "blog-list", label: "Blog List", to: "/dashboard/blog-list", icon: "bi-file-earmark-text" },
   { key: "comments", label: "Comments", to: "/dashboard/comments", icon: "bi-chat-square-text" },
   { key: "product-list", label: "Product List", to: "/dashboard/product-list", icon: "bi-box-seam" },

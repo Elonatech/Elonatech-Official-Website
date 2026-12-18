@@ -97,7 +97,7 @@ const Footer = () => {
             <div class="col-lg-3 col-md-5 footer-info">
               <div className="">
                 <img
-                  src={eloa2}
+                  src={ChristmasLogo}
                   className="mx-4"
                   style={{ height: "5rem", width: "5rem" }}
                   alt="Elonatech logo"
@@ -443,7 +443,7 @@ const Footer = () => {
             <div class="col-6 footer-info">
               <div className="">
                 <img
-                  src={eloa2}
+                  src={ChristmasLogo}
                   className="mx-4"
                   style={{ height: "5rem", width: "5rem" }}
                   alt="Elonatech logo"

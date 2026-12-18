@@ -157,6 +157,7 @@ const SuperAdminDashboard = lazy(() => import("./components/admin/SuperAdminDash
 const AuditLog = lazy(() => import("./components/admin/AuditLog"));
 const JobApplications = lazy(() => import("./components/admin/JobApplications"));
 const CareerJobs = lazy(() => import("./components/admin/CareerJobs"));
+const Trash = lazy(() => import("./components/admin/Trash"));
 const BlogList = lazy(() => import("./components/admin/blogList"));
 const Comments = lazy(() => import("./components/admin/comments"));
 const ProductList = lazy(() => import("./components/admin/productList"));
@@ -708,6 +709,10 @@ const router = createBrowserRouter([
     element: <Suspense fallback={<></>}><PrivateRoute><CareerJobs /></PrivateRoute></Suspense>
   },
 
+  {
+    path: "/dashboard/trash",
+    element: <Suspense fallback={<></>}><PrivateRoute><Trash /></PrivateRoute></Suspense>
+  },
   {
     path: "/dashboard/blog-list",
     element: <Suspense fallback={<></>}><PrivateRoute><BlogList /></PrivateRoute></Suspense>

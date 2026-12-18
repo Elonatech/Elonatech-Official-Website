@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import ArrangementReview from "./ArrangementReview";
+import { Link, useLocation } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { Helmet } from "react-helmet-async";
@@ -23,6 +25,8 @@ const programLabel = (program) => (program === "Regular" ? "Core" : program);
 
 const isIgnite = (program) => program === "Ignite";
 
+const isCore = (program) => program === "Core";
+
 const programBadgeClass = (program) =>
   isIgnite(program) ? "sad-role-admin" : "sad-role-super";
 
@@ -34,6 +38,8 @@ const formatDate = (iso) =>
   });
 
 const EtmpdpList = () => {
+  const { search } = useLocation();
+  const jobId = new URLSearchParams(search).get("job");
   const [applications, setApplications] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -46,6 +52,7 @@ const EtmpdpList = () => {
       setLoading(true);
       const res = await axios.get(`${BASEURL}/api/v1/etmpdp/all`, {
         headers: { "x-access-token": getToken() },
+        params: jobId ? { job: jobId } : {},
       });
       setApplications(res.data.applications || []);
     } catch (error) {
@@ -57,7 +64,7 @@ const EtmpdpList = () => {
 
   useEffect(() => {
     fetchApplications();
-  }, []);
+  }, [jobId]);
 
   const changeStatus = async (application, status) => {
     try {
@@ -112,6 +119,7 @@ const EtmpdpList = () => {
             </div>
           </div>
 
+          {jobId && <p><Link to="/dashboard/etmpdp">Show all ETMPDP applications</Link></p>}
           <div className="sad-table-card">
             <div className="sad-table-header">
               <span className="sad-table-title">ALL APPLICATIONS</span>
@@ -261,7 +269,7 @@ const EtmpdpList = () => {
                   </div>
                 ) : (
                   <div className="mb-3">
-                    <label className="sad-label">Area of Interest</label>
+                    <label className="sad-label">Specialization</label>
                     <div className="sad-readonly">{viewing.areaOfInterest || "—"}</div>
                   </div>
                 )}
@@ -270,6 +278,25 @@ const EtmpdpList = () => {
                 <div className="mb-3">
                   <label className="sad-label">Program Track</label>
                   <div className="sad-readonly">{viewing.programTrack || "—"}</div>
+                </div>
+              )}
+
+               {isCore(viewing.program) && (
+                <div className="mb-3">
+                  <label className="sad-label">Graduate Status</label>
+                  <div className="sad-readonly">{viewing.graduateStatus?.trim() || "—"}</div>
+                </div>
+              )}
+              {!viewing.job && ["Core", "Ignite"].includes(viewing.program) && (
+                <ArrangementReview key={viewing._id} application={viewing} onSaved={(updated) => {
+                  setViewing(updated);
+                  setApplications((prev) => prev.map((a) => a._id === updated._id ? updated : a));
+                }} />
+              )}
+              {viewing.jobTitle && (
+                <div className="mb-3">
+                  <label className="sad-label">Job Posting</label>
+                  <div className="sad-readonly">{viewing.jobTitle}</div>
                 </div>
               )}
               <div className="mb-3">

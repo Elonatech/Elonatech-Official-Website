@@ -38,6 +38,7 @@ const HIRING_TIMELINES = ["2 weeks", "1 Month", "2 Months", "3 Months"];
 
 const emptyForm = {
   title: "",
+  applicationFormType: "Normal",
   jobSummary: "",
   location: "",
   employmentType: "",
@@ -177,6 +178,7 @@ const CareerJobs = () => {
     setEditingJob(job);
     setEditForm({
       title: job.title || "",
+      applicationFormType: ["EtmpdpCore", "EtmpdpIgnite"].includes(job.applicationFormType) ? "Etmpdp" : job.applicationFormType || "Normal",
       jobSummary: job.jobSummary || "",
       location: job.location || "",
       employmentType: job.employmentType || "",
@@ -239,7 +241,7 @@ const CareerJobs = () => {
       await axios.delete(`${BASEURL}/api/v1/jobs/${selectedJob._id}`, {
         headers: { "x-access-token": getToken() },
       });
-      toast.success("Job deleted successfully");
+      toast.success("Job moved to Trash.");
       setShowConfirm(false);
       setSelectedJob(null);
       fetchJobs();
@@ -264,6 +266,16 @@ const CareerJobs = () => {
           onChange={(e) => setValues({ ...values, title: e.target.value })}
           required
         />
+      </div>
+
+      <div className="mb-3">
+        <label className="sad-label" htmlFor="job-application-form-type">Application Form Type</label>
+        <select id="job-application-form-type" className="form-select"
+          value={values.applicationFormType || "Normal"}
+          onChange={(e) => setValues({ ...values, applicationFormType: e.target.value })}>
+          <option value="Normal">Normal Job</option>
+          <option value="Etmpdp">ETMPDP Job</option>
+        </select>
       </div>
 
       <div className="mb-3">
@@ -541,7 +553,9 @@ const CareerJobs = () => {
                   <tbody>
                     {jobs.map((job) => (
                       <tr key={job._id}>
-                        <td data-label="Title">{job.title}</td>
+                        <td data-label="Title">{job.title}
+                          <div className="job-workplace-subtext">{job.applicationFormType && job.applicationFormType !== "Normal" ? "ETMPDP" : "Normal Job"}</div>
+                        </td>
                         <td data-label="Status">
                           <span
                             className={`sad-role-badge ${statusBadgeClass(
@@ -552,13 +566,14 @@ const CareerJobs = () => {
                           </span>
                         </td>
                         <td data-label="Applications">
-                          <Link
-                            to={`/dashboard/job-applications?job=${job._id}`}
-                            className="job-app-count-link"
-                          >
-                            {job.applicationCount} application
-                            {job.applicationCount === 1 ? "" : "s"}
+                          <Link to={`/dashboard/job-applications?job=${job._id}`} className="job-app-count-link">
+                            {job.normalApplicationCount ?? job.applicationCount ?? 0} applications
                           </Link>
+                          {job.etmpdpApplicationCount > 0 && (
+                            <Link to={`/dashboard/etmpdp?job=${job._id}`} className="job-app-count-link ms-2">
+                              {job.etmpdpApplicationCount} previous ETMPDP
+                            </Link>
+                          )}
                         </td>
                         <td data-label="Actions">
                           <div className="job-actions-cell">
@@ -728,9 +743,7 @@ const CareerJobs = () => {
             </div>
             <div className="sad-modal-body" style={{ textAlign: "center" }}>
               <p>
-                Are you sure you want to delete{" "}
-                <strong>{selectedJob?.title}</strong>? This action cannot be
-                undone.
+                Move <strong>{selectedJob?.title}</strong> to Trash? You can restore it as a draft.
               </p>
               <div
                 className="d-flex gap-2 mt-3"

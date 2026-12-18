@@ -4,6 +4,7 @@ import "./applicationModal.css";
 import { toast } from "react-toastify";
 import { BASEURL } from "../../BaseURL/BaseURL";
 import axios from "axios";
+import ParticipationFields from "./ParticipationFields";
 
 // Rate limit: track last submission time outside component so it persists
 let lastSubmitTime = 0;
@@ -20,6 +21,7 @@ const IgniteApplicationModal = ({ isOpen, onClose }) => {
   const [specialization, setSpecialization] = useState("");
   const [programTrack, setProgramTrack] = useState("");
   const [residentialInterest, setResidentialInterest] = useState("");
+  const [participation, setParticipation] = useState({ availability: "", constraints: "", days: "", location: "" });
   const [statement, setStatement] = useState("");
   const [file, setFile] = useState(null);
   const [siwesLetter, setSiwesLetter] = useState(null);
@@ -164,6 +166,12 @@ const IgniteApplicationModal = ({ isOpen, onClose }) => {
       formData.append("specialization", specialization.trim());
       formData.append("programTrack", programTrack.trim());
       formData.append("residentialInterest", residentialInterest.trim());
+      formData.append("attendanceAvailability", participation.availability);
+      if (participation.availability === "Constraints") {
+        formData.append("attendanceConstraints", participation.constraints.trim());
+        formData.append("attendanceDays", participation.days.trim());
+        formData.append("attendanceLocation", participation.location.trim());
+      }
       formData.append("statement", statement.trim());
       formData.append("file", file);
       if (siwesLetter) formData.append("siwesLetter", siwesLetter);
@@ -185,6 +193,7 @@ const IgniteApplicationModal = ({ isOpen, onClose }) => {
         setSpecialization("");
         setProgramTrack("");
         setResidentialInterest("");
+        setParticipation({ availability: "", constraints: "", days: "", location: "" });
         setStatement("");
         setFile(null);
         setSiwesLetter(null);
@@ -417,6 +426,8 @@ const IgniteApplicationModal = ({ isOpen, onClose }) => {
                 <option>Not Sure Yet</option>
               </select>
             </div>
+
+            <ParticipationFields value={participation} onChange={setParticipation} />
 
             {/* Residential Experience */}
             <div className="applymodal-field">

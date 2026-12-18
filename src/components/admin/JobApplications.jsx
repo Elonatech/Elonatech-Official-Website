@@ -109,7 +109,7 @@ const JobApplications = () => {
       await axios.delete(`${BASEURL}/api/v1/job-applications/${selected._id}`, {
         headers: { "x-access-token": getToken() },
       });
-      toast.success("Application deleted successfully");
+      toast.success("Application moved to Trash.");
       setShowConfirm(false);
       setSelected(null);
       fetchApplications();
@@ -225,15 +225,17 @@ const JobApplications = () => {
                     {applications.map((app) => (
                       <tr key={app._id}>
                         <td data-label="Applicant">
-                          {app.firstname} {app.lastname}
+                          {app.fullName || [app.firstname, app.lastname].filter(Boolean).join(" ")}
                           {!app.emailSent && (
                             <div className="job-workplace-subtext" style={{ color: "#d97706" }}>
                               Email not sent
+                              {app.emailDeliveryError && <div>{app.emailDeliveryError}</div>}
                             </div>
                           )}
                         </td>
                         <td data-label="Position">
                           {app.job?.title || app.jobTitle || "—"}
+                          <div className="job-workplace-subtext">{app.applicationFormType === "Etmpdp" ? "ETMPDP" : "Normal Job"}</div>
                           {app.job?.location && (
                             <div className="job-workplace-subtext">{app.job.location}</div>
                           )}
@@ -336,6 +338,10 @@ const JobApplications = () => {
                 </div>
               </div>
 
+              {!viewing.emailSent && viewing.emailDeliveryError && (
+                <div className="mb-3"><label className="sad-label">Email delivery issue</label>
+                  <div className="sad-readonly">{viewing.emailDeliveryError}</div></div>
+              )}
               <div className="mb-3">
                 <label className="sad-label">Applied For</label>
                 <div className="sad-readonly">
@@ -347,7 +353,7 @@ const JobApplications = () => {
                 <div className="mb-3">
                   <label className="sad-label">Full Name</label>
                   <div className="sad-readonly">
-                    {viewing.firstname} {viewing.lastname}
+                    {viewing.fullName || [viewing.firstname, viewing.lastname].filter(Boolean).join(" ")}
                   </div>
                 </div>
                 <div className="mb-3">
@@ -356,18 +362,29 @@ const JobApplications = () => {
                 </div>
               </div>
 
+              {viewing.applicationFormType === "Etmpdp" && (
+                <>
+                  <div className="mb-3"><label className="sad-label">Application Type</label><div className="sad-readonly">ETMPDP</div></div>
+                  <div className="sad-form-row">
+                    <div className="mb-3"><label className="sad-label">Qualification</label><div className="sad-readonly">{viewing.qualification || "—"}</div></div>
+                    <div className="mb-3"><label className="sad-label">Specialization</label><div className="sad-readonly">{viewing.specialization || "—"}</div></div>
+                  </div>
+                  <div className="mb-3"><label className="sad-label">Graduate Status</label><div className="sad-readonly">{viewing.graduateStatus || "—"}</div></div>
+                  <div className="mb-3"><label className="sad-label">Statement of Purpose</label><div className="sad-readonly">{viewing.statement || "—"}</div></div>
+                </>
+              )}
               <div className="sad-form-row">
                 <div className="mb-3">
                   <label className="sad-label">Phone</label>
                   <div className="sad-readonly">{viewing.number}</div>
                 </div>
-                <div className="mb-3">
+                {viewing.applicationFormType !== "Etmpdp" && <div className="mb-3">
                   <label className="sad-label">Gender</label>
                   <div className="sad-readonly">{viewing.gender || "—"}</div>
-                </div>
+                </div>}
               </div>
 
-              <div className="sad-form-row">
+              {viewing.applicationFormType !== "Etmpdp" && <div className="sad-form-row">
                 <div className="mb-3">
                   <label className="sad-label">Date of Birth</label>
                   <div className="sad-readonly">{viewing.dob || "—"}</div>
@@ -376,19 +393,19 @@ const JobApplications = () => {
                   <label className="sad-label">Employment Status</label>
                   <div className="sad-readonly">{viewing.employmentStatus || "—"}</div>
                 </div>
-              </div>
+              </div>}
 
               <div className="mb-3">
-                <label className="sad-label">Residence</label>
+                <label className="sad-label">{viewing.applicationFormType === "Etmpdp" ? "Location" : "Residence"}</label>
                 <div className="sad-readonly">{viewing.address || "—"}</div>
               </div>
 
-              <div className="mb-3">
+              {viewing.applicationFormType !== "Etmpdp" && <div className="mb-3">
                 <label className="sad-label">Skills</label>
                 <div className="sad-readonly">
                   {viewing.skill?.length ? viewing.skill.join(", ") : "—"}
                 </div>
-              </div>
+              </div>}
 
               {viewing.letter && (
                 <div className="mb-3">
@@ -435,11 +452,7 @@ const JobApplications = () => {
             </div>
             <div className="sad-modal-body" style={{ textAlign: "center" }}>
               <p>
-                Are you sure you want to delete the application from{" "}
-                <strong>
-                  {selected?.firstname} {selected?.lastname}
-                </strong>
-                ? This action cannot be undone.
+                Move the application from <strong>{selected?.fullName || [selected?.firstname, selected?.lastname].filter(Boolean).join(" ")}</strong> to Trash?
               </p>
               <div className="d-flex gap-2 mt-3" style={{ justifyContent: "center" }}>
                 <button className="sad-btn-create" style={{ background: "#dc2626" }} onClick={handleDelete}>

@@ -222,7 +222,7 @@ const Navbar = () => {
             onMouseLeave={() => setXmasLogo(false)}
           >
             <img
-              src={logo}
+              src={Christmaslogo}
               id="elonatech-logo-home"
               alt="Elonatech Logo"
               className="logoimg"

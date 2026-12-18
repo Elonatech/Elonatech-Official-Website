@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { linkifyPostHtml } from "../../../components/blogDetails/linkifyPostHtml";
-import ApplyNow from "../../../components/ApplyNow/ApplyNow";
+import JobApplyButton from "../../../components/ApplyNow/JobApplyButton";
 import "./career.css";
 
 // These 4 fields are only meant to live in the "Role details" sidebar —
@@ -189,7 +189,7 @@ const JobDetailView = ({ job, preview = false }) => {
                     <h6 className="mt-1">Apply Now</h6>
                   </button>
                 ) : (
-                  <ApplyNow job={job} />
+                  <JobApplyButton job={job} />
                 )}
               </div>
             </div>

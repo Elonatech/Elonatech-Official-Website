@@ -4,6 +4,7 @@ import "./applicationModal.css";
 import { toast } from "react-toastify";
 import { BASEURL } from "../../BaseURL/BaseURL";
 import axios from "axios";
+import ParticipationFields from "./ParticipationFields";
 
 // Rate limit: track last submission time outside component so it persists
 let lastSubmitTime = 0;
@@ -17,8 +18,10 @@ const ApplicationModal = ({ isOpen, onClose }) => {
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
   const [qualification, setQualification] = useState("");
+  const [graduateStatus, setGraduateStatus] = useState("");
   const [areaOfInterest, setAreaOfInterest] = useState("");
   const [residentialInterest, setResidentialInterest] = useState("");
+  const [participation, setParticipation] = useState({ availability: "", constraints: "", days: "", location: "" });
   const [statement, setStatement] = useState("");
   const [file, setFile] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -98,6 +101,11 @@ const ApplicationModal = ({ isOpen, onClose }) => {
       errors.push("Please select your highest qualification.");
     }
 
+    // Graduate Status
+    if (!graduateStatus) {
+      errors.push("Please select your graduate status.");
+    }
+
     // Area of Interest
     if (!areaOfInterest) {
       errors.push("Please select an area of interest.");
@@ -145,8 +153,15 @@ const ApplicationModal = ({ isOpen, onClose }) => {
       formData.append("phone", phone.trim());
       formData.append("location", location.trim());
       formData.append("qualification", qualification.trim());
+      formData.append("graduateStatus", graduateStatus);
       formData.append("areaOfInterest", areaOfInterest.trim());
       formData.append("residentialInterest", residentialInterest.trim());
+      formData.append("attendanceAvailability", participation.availability);
+      if (participation.availability === "Constraints") {
+        formData.append("attendanceConstraints", participation.constraints.trim());
+        formData.append("attendanceDays", participation.days.trim());
+        formData.append("attendanceLocation", participation.location.trim());
+      }
       formData.append("statement", statement.trim());
       formData.append("file", file);
 
@@ -164,8 +179,10 @@ const ApplicationModal = ({ isOpen, onClose }) => {
         setPhone("");
         setLocation("");
         setQualification("");
+        setGraduateStatus("");
         setAreaOfInterest("");
         setResidentialInterest("");
+        setParticipation({ availability: "", constraints: "", days: "", location: "" });
         setStatement("");
         setFile(null);
 
@@ -363,13 +380,13 @@ const ApplicationModal = ({ isOpen, onClose }) => {
                 </select>
               </div>
               <div className="applymodal-field">
-                <label className="applymodal-label">Area of Interest</label>
+                <label className="applymodal-label">Specialization</label>
                 <select
                   value={areaOfInterest}
                   onChange={(e) => setAreaOfInterest(e.target.value)}
                   className="applymodal-input applymodal-select"
                 >
-                  <option value="">Select area of interest</option>
+                  <option value="">Select Specialization</option>
                   <option>Software Engineering</option>
                   <option>Graphics, Motion Graphics &amp; Brand Design</option>
                   <option>Digital Marketing &amp; Content Strategy</option>
@@ -382,6 +399,29 @@ const ApplicationModal = ({ isOpen, onClose }) => {
                 </select>
               </div>
             </div>
+
+            {/* Graduate Status */}
+            <div className="applymodal-field">
+              <label className="applymodal-label" htmlFor="graduate-status">
+                Graduate Status
+              </label>
+              <select
+                id="graduate-status"
+                value={graduateStatus}
+                onChange={(e) => setGraduateStatus(e.target.value)}
+                className="applymodal-input applymodal-select"
+                required
+              >
+                <option value="">Select graduate status</option>
+                <option>Fresh Graduate</option>
+                <option>Awaiting NYSC</option>
+                <option>Serving NYSC member</option>
+                <option>Seeking NYSC/PPA</option>
+                <option>Exempted</option>
+              </select>
+            </div>
+
+            <ParticipationFields value={participation} onChange={setParticipation} />
 
             {/* Residential Experience */}
             <div className="applymodal-field">

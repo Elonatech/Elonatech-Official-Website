@@ -467,3 +467,25 @@
   font-weight: 700;
   color: #11253d;
 }
+
+.applymodal-participation-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #596675;
+  margin: 4px 0 12px;
+}
+
+.applymodal-participation-note::before {
+  content: '';
+  flex: 0 0 2px;
+  align-self: stretch;
+  background: #dc3545;
+  border-radius: 2px;
+}
+
+.applymodal--ignite .applymodal-participation-note::before {
+  background: #34548c;
+}
